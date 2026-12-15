@@ -150,7 +150,7 @@
 
           docs = pkgs.callPackage ./docs {
             inherit mdbook-admonish;
-            bwrapperVersion = "1.5.0";
+            bwrapperVersion = "1.6.0";
           };
 
           gh-pages =
