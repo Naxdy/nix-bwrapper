@@ -7,9 +7,12 @@
 let
   inherit (lib) filter showWarnings;
 
+  appPkg =
+    if config.app.package-unwrapped != null then config.app.package-unwrapped else config.app.package;
+
   fhsEnvArgs =
     {
-      pkg ? config.app.package,
+      pkg ? appPkg,
       runScript ? config.app.runScript,
     }:
     {
@@ -91,7 +94,7 @@ in
         name = pname + versionStr;
 
         envArgs = fhsEnvArgs {
-          pkg = config.app.package or (builtins.elemAt (args.targetPkgs pkgs) 0);
+          pkg = if appPkg != null then appPkg else (builtins.elemAt (args.targetPkgs pkgs) 0);
           inherit runScript;
         };
       in
