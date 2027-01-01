@@ -225,6 +225,7 @@
           electron-sandbox = pkgs.callPackage ./tests/electron-sandbox.nix { };
 
           devshell-binds = pkgs.callPackage ./tests/devshell-binds.nix { };
+          devices = pkgs.callPackage ./tests/devices.nix { };
           wrapper-cleanup = pkgs.callPackage ./tests/wrapper-cleanup.nix { };
         }
       );

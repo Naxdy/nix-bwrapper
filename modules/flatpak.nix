@@ -109,6 +109,7 @@ in
           hasShare = name: lib.lists.any (e: e == name) (argsOf "share");
           hasUnshare = name: lib.lists.any (e: e == name) (argsOf "unshare");
 
+          hasDevice = name: lib.lists.any (e: e == name) (argsOf "device");
           filesystemSubstitutes =
             let
               xdg-user-dirs = "${pkgs.xdg-user-dirs}/bin/xdg-user-dir";
@@ -165,6 +166,15 @@ in
             pulseaudio = hasSocket "pulseaudio";
             pipewire = hasSocket "pulseaudio" || hasSocket "pipewire";
             cups = hasSocket "cups";
+          };
+
+          devices = {
+            all = hasDevice "all";
+            dri = hasDevice "dri";
+            input = hasDevice "input";
+            usb = hasDevice "usb";
+            kvm = hasDevice "kvm";
+            shm = hasDevice "shm";
           };
 
           fhsenv.opts = {

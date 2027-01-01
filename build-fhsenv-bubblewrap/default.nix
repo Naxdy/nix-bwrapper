@@ -236,7 +236,7 @@ let
 
       cmd=(
         ${bubblewrap}/bin/bwrap
-        --dev-bind /dev /dev
+        --dev /dev
         --proc /proc
         --chdir "$(pwd)"
         ${optionalString unshareUser "--unshare-user"}

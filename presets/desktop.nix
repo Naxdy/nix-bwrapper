@@ -49,6 +49,11 @@ in
       x11 = mkDefault true;
     };
 
+    devices = {
+      dri = mkDefault true;
+      shm = mkDefault true;
+    };
+
     flatpak.enable = mkDefault true;
 
     fhsenv = {

@@ -15,6 +15,7 @@ let
         ./runtime.nix
         ./socket.nix
         ./dbus.nix
+        ./devices.nix
         ./mounts.nix
         ./flatpak.nix
         ./script.nix

@@ -50,6 +50,7 @@ At the moment, bwrapper supports pre-filling options for the following:
 - `app.id`
 - `app.env` variables
 - sockets: `pulseaudio`, `pipewire`, `cups`
+- devices: `all`, `dri`, `input`, `usb`, `kvm`, `shm`
 - fhsenv options: `unshareNet`, `unshareIpc`
 - `mounts.read` and `mounts.readWrite`, including substitutions for: `home`, `xdg-desktop`, `xdg-documents`,
   `xdg-download`, `xdg-music`, `xdg-pictures`, `xdg-public-share`, `xdg-templates`, `xdg-videos`, `xdg-run`,
@@ -173,15 +174,14 @@ finish-args:
 
 Now it's time to translate the above to nix. Let's first see what we can ignore:
 
-- `--device=all` can be ignored, since `bwrapper` by default already grants access to all devices.
-
 - `--env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons` can also be ignored, since the `$HOME/.icons`
   directory is mounted readonly as is, therefore this environment variable would only lead to confusion.
 
 - `--socket=pulseaudio` and `--socket=x11` can be ignored, since pulseaudio and `X11` sockets are shared by default
   anyway.
 
-That leaves the rest to be added. The final wrapper looks as follows:
+That leaves the device permissions and the rest to be added. `--device=all` maps to `devices.all = true`; the other
+Flatpak device names map to the corresponding `devices.*` options. The final wrapper looks as follows:
 
 ```nix
 {
@@ -199,6 +199,7 @@ That leaves the rest to be added. The final wrapper looks as follows:
     };
 
     # taken from the .yaml file above
+    devices.all = true;
     mounts.readWrite = [
       "$HOME/Downloads"
     ];

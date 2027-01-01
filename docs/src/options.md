@@ -63,4 +63,6 @@ This can be disabled by setting the respective `sockets` option to `false`:
 
 Sandboxed files are stored in `$HOME/.bwrapper/${config.app.bwrapPath}` on the host system.
 
-Access is granted to all hardware devices by default.
+By default, only the essential device nodes provided by bubblewrap are available inside the sandbox. Additional devices
+can be exposed through the `devices` options, mirroring Flatpak's device permissions, or by setting `devices.all = true`
+to bind the entire host `/dev`.
